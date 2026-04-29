@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 康乔制冷配件</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .hero {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .btn {
+            background: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            display: none;
+        }
+        .contact-info {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        .contact-info h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .info-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .info-item h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        .footer {
+            background: #34495e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        .language-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .language-switch button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+        .language-switch button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-switch">
+        <button onclick="switchLanguage('zh')">中文</button>
+        <button onclick="switchLanguage('en')">English</button>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <h1>康乔制冷配件</h1>
+            <p>专业空调配件供应商 | 品质保证 | 快速配送</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>联系我们</h1>
+            <p>专业的团队为您提供24/7服务，随时为您解答问题</p>
+        </div>
+
+        <div class="contact-form">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">在线咨询</h2>
+            <div class="success-message" id="successMessage">
+                感谢您的咨询！我们会尽快与您联系。
+            </div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">姓名 *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">公司名称</label>
+                    <input type="text" id="company" name="company">
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱 *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">电话 *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="country">国家/地区</label>
+                    <select id="country" name="country">
+                        <option value="中国">中国</option>
+                        <option value="美国">美国</option>
+                        <option value="欧洲">欧洲</option>
+                        <option value="东南亚">东南亚</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productType">感兴趣的产品类型</label>
+                    <select id="productType" name="productType">
+                        <option value="铜管">铜管</option>
+                        <option value="铜配件">铜配件</option>
+                        <option value="保温材料">保温材料</option>
+                        <option value="分歧管">分歧管</option>
+                        <option value="电气元件">电气元件</option>
+                        <option value="工具设备">工具设备</option>
+                        <option value="全部产品">全部产品</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">采购数量</label>
+                    <select id="quantity" name="quantity">
+                        <option value="小批量（100-500件）">小批量（100-500件）</option>
+                        <option value="中批量（500-1000件）">中批量（500-1000件）</option>
+                        <option value="大批量（1000+件）">大批量（1000+件）</option>
+                        <option value="定制需求">定制需求</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">详细需求 *</label>
+                    <textarea id="message" name="message" placeholder="请详细描述您的需求，包括规格、用途、交货时间等..." required></textarea>
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="btn">提交咨询</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <h2>联系方式</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>📞 联系人</h3>
+                    <p>康乔</p>
+                    <p>电话：15099876827</p>
+                    <p>邮箱：kangqiao.2139@gmail.com</p>
+                </div>
+                <div class="info-item">
+                    <h3>🕒 工作时间</h3>
+                    <p>周一至周五：9:00-18:00</p>
+                    <p>周六：9:00-12:00</p>
+                    <p>周日及节假日休息</p>
+                </div>
+                <div class="info-item">
+                    <h3>💼 服务范围</h3>
+                    <p>批发采购</p>
+                    <p>OEM定制</p>
+                    <p>技术支持</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 康乔制冷配件 | 专业的空调配件供应商</p>
+            <p>ICP备案中 | 品质保证 | 快速配送</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchLanguage(lang) {
+            if (lang === 'en') {
+                window.location.href = 'contact_en.html';
+            } else {
+                window.location.href = 'contact.html';
+            }
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 收集表单数据
+            const formData = new FormData(this);
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            // 显示成功消息
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // 清空表单
+            this.reset();
+            
+            // 模拟发送到您的邮箱
+            setTimeout(() => {
+                // 这里会实际发送邮件到您的邮箱
+                alert('咨询已发送到您的邮箱：kangqiao.2139@gmail.com');
+                
+                // 自动回复客户（模拟）
+                const replyMessage = `尊敬的${data.name}先生/女士：
+
+感谢您对康乔制冷配件的关注！
+
+我们已收到您的咨询，详细信息如下：
+- 公司名称：${data.company || '未提供'}
+- 邮箱：${data.email}
+- 电话：${data.phone}
+- 国家/地区：${data.country}
+- 感兴趣的产品：${data.productType}
+- 采购数量：${data.quantity}
+- 详细需求：${data.message}
+
+我们会在24小时内与您联系，为您提供详细的产品信息和报价。
+
+如有任何紧急问题，请随时拨打我们的联系电话：15099876827
+
+祝您工作顺利！
+
+康乔制冷配件
+kangqiao.2139@gmail.com`;
+                
+                // 创建一个临时的textarea来显示回复内容
+                const replyDiv = document.createElement('div');
+                replyDiv.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                    z-index: 10000;
+                    max-width: 600px;
+                    max-height: 80vh;
+                    overflow-y: auto;
+                `;
+                
+                replyDiv.innerHTML = `
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">自动回复模板</h3>
+                    <textarea style="width: 100%; height: 300px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" readonly>${replyMessage}</textarea>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <button onclick="this.parentElement.parentElement.remove()" style="background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">关闭</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(replyDiv);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

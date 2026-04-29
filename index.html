@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>康乔制冷配件 - 产品导航 | Kangqiao Refrigeration Parts</title>
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 语言切换样式 */
+        .language-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            border-radius: 25px;
+            padding: 8px 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .language-switch button {
+            background: none;
+            border: none;
+            padding: 5px 12px;
+            margin: 0 3px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: #4b5563;
+        }
+        .language-switch button.active {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+        .language-switch button:hover {
+            background: #e5e7eb;
+        }
+        .language-switch button.active:hover {
+            background: #2563eb;
+        }
+        
+        /* 中英文内容样式 */
+        .zh-content {
+            display: block;
+        }
+        .en-content {
+            display: none;
+        }
+        
+        body.en .zh-content {
+            display: none;
+        }
+        
+        body.en .en-content {
+            display: block;
+        }
+        
+        body.en .language-switch button.zh {
+            background: #e5e7eb;
+            color: #4b5563;
+        }
+        body.en .language-switch button.zh:hover {
+            background: #d1d5db;
+        }
+        body.en .language-switch button.en {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+        body.en .language-switch button.en:hover {
+            background: #2563eb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background: #ffffff;
+            font-weight: 400;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .hero {
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            margin: 0 0 60px 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+        .hero h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .hero p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 500;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 八大类别的卡片网格 */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-color: #3b82f6;
+        }
+        
+        .category-icon {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 25px;
+            display: block;
+            background: #f8fafc;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .category-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        .category-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+        
+        .category-desc {
+            color: #6b7280;
+            font-size: 1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        
+        .product-count {
+            background: #eff6ff;
+            color: #1e3a8a;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95em;
+            display: inline-block;
+            border: 1px solid #dbeafe;
+        }
+        
+        .contact-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin: 80px 0 60px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .contact-section h2 {
+            color: #1e3a8a;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-item {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #3b82f6;
+        }
+        
+        .contact-item h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        .contact-item p {
+            color: #475569;
+            line-height: 1.7;
+            font-size: 0.95em;
+        }
+        
+        .contact-item strong {
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            margin: 15px auto;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* 页脚 */
+        footer {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 80px;
+            font-size: 0.95em;
+        }
+        footer p {
+            opacity: 0.95;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .category-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .category-card:nth-child(1) { animation-delay: 0.1s; }
+        .category-card:nth-child(2) { animation-delay: 0.2s; }
+        .category-card:nth-child(3) { animation-delay: 0.3s; }
+        .category-card:nth-child(4) { animation-delay: 0.4s; }
+        .category-card:nth-child(5) { animation-delay: 0.5s; }
+        .category-card:nth-child(6) { animation-delay: 0.6s; }
+        .category-card:nth-child(7) { animation-delay: 0.7s; }
+        .category-card:nth-child(8) { animation-delay: 0.8s; }
+        </style>
+    <script>
+        // 语言切换函数
+        function switchLanguage(lang) {
+            const body = document.body;
+            
+            if (lang === 'en') {
+                body.classList.add('en');
+                body.classList.remove('zh');
+            } else {
+                body.classList.add('zh');
+                body.classList.remove('en');
+            }
+            
+            // 更新按钮状态
+            const zhBtn = document.querySelector('.language-switch button.zh');
+            const enBtn = document.querySelector('.language-switch button.en');
+            
+            if (lang === 'en') {
+                zhBtn.classList.remove('active');
+                enBtn.classList.add('active');
+            } else {
+                zhBtn.classList.add('active');
+                enBtn.classList.remove('active');
+            }
+            
+            // 保存语言偏好
+            localStorage.setItem('preferredLanguage', lang);
+        }
+        
+        // 页面加载时设置语言
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage');
+            const lang = savedLang || 'zh'; // 默认中文
+            switchLanguage(lang);
+        });
+    </script>
+</head>
+<body>
+    <!-- 语言切换按钮 -->
+    <div class="language-switch">
+        <button class="zh active" onclick="switchLanguage('zh')">中文</button>
+        <button class="en" onclick="switchLanguage('en')">English</button>
+    </div>
+    <header class="header">
+        <div class="container">
+            <!-- 中文内容 -->
+            <div class="zh-content">
+                <h1>康乔制冷配件</h1>
+                <p>专业空调配件供应商 | 品质保证 | 快速配送</p>
+            </div>
+            <!-- 英文内容 -->
+            <div class="en-content">
+                <h1>Kangqiao Refrigeration Parts</h1>
+                <p>Professional Air Conditioning Parts Supplier | Quality Guaranteed | Fast Delivery</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <!-- 中文内容 -->
+            <div class="zh-content">
+                <h1>一站式制冷配件采购平台</h1>
+                <p>从铜管到保温材料，从分歧管到工具，满足您所有的制冷设备配件需求</p>
+                <a href="#contact" class="btn">联系我们</a>
+            </div>
+            <!-- 英文内容 -->
+            <div class="en-content">
+                <h1>One-Stop Refrigeration Parts Procurement Platform</h1>
+                <p>From copper tubes to insulation materials, from diverters to tools, meet all your refrigeration equipment parts needs</p>
+                <a href="#contact" class="btn">Contact Us</a>
+            </div>
+        </div>
+
+        <!-- 八大类别的产品导航 -->
+        <div class="category-grid">
+            <div class="category-card" onclick="goToProducts('copper-tube')">
+                <div class="category-icon">
+                    <img src="images/copper-tube.png" alt="铜管系列 / Copper Tubes">
+                </div>
+                <div class="zh-content">
+                    <div class="category-title">铜管系列</div>
+                    <div class="category-desc">紫铜盘管、直管</div>
+                    <div class="product-count">25种规格</div>
+                </div>
+                <div class="en-content">
+                    <div class="category-title">Copper Tubes</div>
+                    <div class="category-desc">Red copper coils, straight tubes</div>
+                    <div class="product-count">25 specifications</div>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="goToProducts('copper-fitting')">
+                <div class="category-icon">
+                    <img src="images/copper-fitting.png" alt="铜配件 / Copper Fittings">
+                </div>
+                <div class="zh-content">
+                    <div class="category-title">铜配件</div>
+                    <div class="category-desc">直通、弯头、三通、截止阀</div>
+                    <div class="product-count">9大类产品</div>
+                </div>
+                <div class="en-content">
+                    <div class="category-title">Copper Fittings</div>
+                    <div class="category-desc">Straight connectors, elbows, tees, stop valves</div>
+                    <div class="product-count">9 categories</div>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="goToProducts('insulation')">
+                <div class="category-icon">
+                    <img src="images/insulation.png" alt="保温材料 / Insulation Materials">
+                </div>
+                <div class="zh-content">
+                    <div class="category-title">保温材料</div>
+                    <div class="category-desc">中嘉、华美橡塑保温棉</div>
+                    <div class="product-count">131种规格</div>
+                </div>
+                <div class="en-content">
+                    <div class="category-title">Insulation Materials</div>
+                    <div class="category-desc">Zhongjia, Huamei rubber plastic insulation materials</div>
+                    <div class="product-count">131 specifications</div>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="goToProducts('diverter')">
+                <div class="category-icon">
+                    <img src="images/diverter.png" alt="分歧管 / Diverters">
+                </div>
+                <div class="zh-content">
+                    <div class="category-title">分歧管</div>
+                    <div class="category-desc">美的、大金、日立、格力</div>
+                    <div class="product-count">21种规格</div>
+                </div>
+                <div class="en-content">
+                    <div class="category-title">Manifolds</div>
+                    <div class="category-desc">Midea, Daikin, Hitachi, Gree</div>
+                    <div class="product-count">21 specifications</div>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="goToProducts('capacitor')">
+                <div class="category-icon">
+                    <img src="images/capacitor.png" alt="空调电容 / Air Conditioner Capacitors">
+                </div>
+                <div class="zh-content">
+                    <div class="category-title">空调电容</div>
+                    <div class="category-desc">启动电容、风扇电容</div>
+                    <div class="product-count">19种规格</div>
+                </div>
+                <div class="en-content">
+                    <div class="category-title">Air Conditioner Capacitors</div>
+                    <div class="category-desc">Start capacitors, fan capacitors</div>
+                    <div class="product-count">19 specifications</div>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="goToProducts('adhesive')">
+                <div class="category-icon">
+                    <img src="images/adhesive.png" alt="胶水产品 / Adhesive Products">
+                </div>
+                <div class="zh-content">
+                    <div class="category-title">胶水产品</div>
+                    <div class="category-desc">保温胶水、玻璃胶、结构胶</div>
+                    <div class="product-count">9种类型</div>
+                </div>
+                <div class="en-content">
+                    <div class="category-title">Adhesive Products</div>
+                    <div class="category-desc">Insulation adhesive, silicone sealant, structural adhesive</div>
+                    <div class="product-count">9 types</div>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="goToProducts('galvanized')">
+                <div class="category-icon">
+                    <img src="images/galvanized.png" alt="镀锌线管及配件 / Galvanized Steel Tubes & Fittings">
+                </div>
+                <div class="zh-content">
+                    <div class="category-title">镀锌线管及配件</div>
+                    <div class="category-desc">线管、桥架、线槽等</div>
+                    <div class="product-count">22种配件</div>
+                </div>
+                <div class="en-content">
+                    <div class="category-title">Galvanized Steel Tubes & Fittings</div>
+                    <div class="category-desc">Conduits, cable trays, cable channels, etc.</div>
+                    <div class="product-count">22 fittings</div>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="goToProducts('tools')">
+                <div class="category-icon">
+                    <img src="images/tools.png" alt="五金配件及工具 / Hardware & Tools">
+                </div>
+                <div class="zh-content">
+                    <div class="category-title">五金配件及工具</div>
+                    <div class="category-desc">钳类、扳手、测量工具等</div>
+                    <div class="product-count">41种工具</div>
+                </div>
+                <div class="en-content">
+                    <div class="category-title">Hardware & Tools</div>
+                    <div class="category-desc">Pliers, wrenches, measuring tools, etc.</div>
+                    <div class="product-count">41 tools</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 联系信息 -->
+        <div id="contact" class="contact-section">
+            <!-- 中文内容 -->
+            <div class="zh-content">
+                <h2>联系我们</h2>
+                <p>专业制冷配件供应商，为您提供一站式采购服务</p>
+            </div>
+            <!-- 英文内容 -->
+            <div class="en-content">
+                <h2>Contact Us</h2>
+                <p>Professional refrigeration parts supplier, providing one-stop procurement services for you</p>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="zh-content">
+                        <h3>电话联系</h3>
+                        <p><strong>康乔：15099876827</strong></p>
+                    </div>
+                    <div class="en-content">
+                        <h3>Phone</h3>
+                        <p><strong>Kangqiao: +86 150 9987 6827</strong></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="zh-content">
+                        <h3>邮件联系</h3>
+                        <p><strong>kangqiao.2139@gmail.com</strong></p>
+                        <p>24小时内回复您的询价需求</p>
+                    </div>
+                    <div class="en-content">
+                        <h3>Email</h3>
+                        <p><strong>kangqiao.2139@gmail.com</strong></p>
+                        <p>Reply within 24 hours for your inquiry</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">💼</div>
+                    <div class="zh-content">
+                        <h3>合作方式</h3>
+                        <p><strong>🏢 批发采购</strong> - 量大从优，价格优惠</p>
+                        <p><strong>🏭 定制生产</strong> - OEM/ODM服务，按需定制</p>
+                        <p><strong>🤝 加盟合作</strong> - 区域独家代理，技术培训支持</p>
+                        <p><strong>🌐 代理经销</strong> - 全国分销网络，利润保障</p>
+                    </div>
+                    <div class="en-content">
+                        <h3>Cooperation Methods</h3>
+                        <p><strong>🏢 Wholesale Purchase</strong> - Bulk discounts, preferential prices</p>
+                        <p><strong>🏭 Custom Production</strong> - OEM/ODM services, customized as needed</p>
+                        <p><strong>🤝 Franchise Cooperation</strong> - Regional exclusive agency, technical training support</p>
+                        <p><strong>🌐 Agency & Distribution</strong> - National distribution network, profit guarantee</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <!-- 中文内容 -->
+            <div class="zh-content">
+                <p>&copy; 2026 康乔制冷配件 | 专业服务，品质保证</p>
+            </div>
+            <!-- 英文内容 -->
+            <div class="en-content">
+                <p>&copy; 2026 Kangqiao Refrigeration Parts | Professional Service, Quality Guaranteed</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 跳转到产品详情页
+        function goToProducts(categoryId) {
+            const categoryNames = {
+                'copper-tube': '铜管系列',
+                'copper-fitting': '铜配件',
+                'insulation': '保温材料',
+                'diverter': '分歧管',
+                'capacitor': '空调电容',
+                'adhesive': '胶水产品',
+                'galvanized': '镀锌线管及配件',
+                'tools': '五金配件及工具'
+            };
+            
+            const categoryNamesEn = {
+                'copper-tube': 'Copper Tubes',
+                'copper-fitting': 'Copper Fittings',
+                'insulation': 'Insulation Materials',
+                'diverter': 'Manifolds',
+                'capacitor': 'Air Conditioner Capacitors',
+                'adhesive': 'Adhesive Products',
+                'galvanized': 'Galvanized Steel Tubes & Fittings',
+                'tools': 'Hardware & Tools'
+            };
+            
+            const body = document.body;
+            const isEnglish = body.classList.contains('en');
+            
+            if (isEnglish) {
+                const categoryName = categoryNamesEn[categoryId] || 'Unknown Category';
+                window.location.href = `products.html?category=${categoryId}&name=${encodeURIComponent(categoryName)}&lang=en`;
+            } else {
+                const categoryName = categoryNames[categoryId] || '未知分类';
+                window.location.href = `products.html?category=${categoryId}&name=${encodeURIComponent(categoryName)}&lang=zh`;
+            }
+        }
+    </script>
+</body>
+</html>
